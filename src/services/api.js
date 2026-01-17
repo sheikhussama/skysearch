@@ -129,6 +129,10 @@ export const searchNearbyAirports = async (latitude, longitude) => {
     });
 
     return response.data.data.map(location => ({
+      name: location.name,
+      iataCode: location.iataCode,
+      cityName: location.address?.cityName,
+      countryName: location.address?.countryName,
       label: `${location.name} (${location.iataCode})`,
       value: location.iataCode,
       subType: 'AIRPORT'
